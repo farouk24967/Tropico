@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropico | Menu Digital</title>
+      <link rel="website icon" href="photos/473374478_625582080034882_8949591754393387329_n.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- COULEURS TROPICALES --- */
+        :root {
+            --primary: #FF7043; /* Orange Tropical */
+            --secondary: #4DB6AC; /* Turquoise */
+            --accent: #FFCA28; /* Jaune Soleil */
+            --bg-dark: #263238;
+            --text-light: #eceff1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            /* Motif tropical subtil en CSS pur */
+            background-image: radial-gradient(circle at 10% 20%, rgba(77, 182, 172, 0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(255, 112, 67, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- CONTENEUR PRINCIPAL --- */
+        .container {
+            width: 100%;
+            max-width: 1000px; /* Limite la largeur sur grand écran */
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* --- LOGO TROPICO (Gardé du style précédent) --- */
+        .logo-area {
+            padding: 30px 10px 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Lobster', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem); /* Taille adaptative */
+            color: var(--accent);
+            text-shadow: 2px 2px 0 var(--primary);
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* --- WRAPPER DE L'IFRAME (Pour contrôle de la taille) --- */
+        .iframe-wrapper {
+            background-color: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            /* Assure que l'iframe occupe la majorité de l'espace sur mobile */
+            width: 100%;
+            height: 70vh; 
+            min-height: 450px;
+            margin-bottom: 30px; /* Ajoute de l'espace avant la section sociale */
+        }
+        
+        /* --- IFRAME DE VOTRE MENU --- */
+        .iframe-wrapper iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* --- RÉSEAUX SOCIAUX --- */
+        .social-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icon {
+            display: block;
+            width: 40px;
+            height: 40px;
+            color: var(--text-light);
+            transition: transform 0.3s, color 0.3s, background-color 0.3s; /* Ajout de background-color à la transition */
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+         /* --- BOUTON D'APPEL --- */
+        .call-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            margin-bottom: 20px;
+            background-color: var(--secondary); /* Turquoise */
+            color: var(--bg-dark); /* Texte foncé */
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .call-button:hover {
+            background-color: #71e6d9; /* Turquoise plus clair */
+            transform: translateY(-2px);
+        }
+
+        .call-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+
+        /* Couleurs au survol pour l'effet */
+        .social-icon.facebook:hover { color: #1877F2; }
+        .social-icon.instagram:hover { 
+            color: #E1306C; /* Rose Instagram */
+            /* Ajout d'un petit dégradé au survol pour simuler la couleur d'Instagram */
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #405dee 90%);
+            border-radius: 8px;
+        }
+        
+        .social-icon.tiktok:hover { 
+           font-size: small;
+            color: #00E0B0; /* Vert Néon de TikTok */ 
+            box-shadow: 0 0 10px #00E0B0; /* Lumière subtile */
+            border-radius: 8px;
+        }
+
+
+        /* --- INFORMATION (Optionnel) --- */
+        .info-contact {
+            margin-top: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .image1{
+            color: white;
+            font-size: 0.1rem;
+            position: relative;
+            width: 50px;
+            height: 50px;
+            top: 14px;
+            right: -50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Titre et Logo -->
+        <div class="logo-area">
+            <div class="logo-text">Tropico</div>
+            <p class="subtitle">Notre Menu Digital</p>
+        </div>
+           <!-- BOUTON D'APPEL AJOUTÉ ICI -->
+            <img class="image1" src="file:///C:/Users/FAROUK/Downloads/phone-call-svgrepo-com.svg" alt="">
+        <a href="#" class="call-button">
+            <!-- Icône de téléphone (SVG) -->
+            <svg class="call-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 15.58c-1.42 0-2.8-.2-4.1-.65-.6-.19-1.23-.04-1.68.4l-1.34 1.34c-2.43-1.47-4.52-3.56-5.99-5.99l1.34-1.34c.45-.45.59-1.08.4-1.68C8.62 6.8 8.42 5.42 8.42 4c0-1.1.9-2 2-2h3c1.1 0 2 .9 2 2 0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-.5c0-.28.22-.5.5-.5h2c.28 0 .5.22.5.5v2c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-.5c0-.28.22-.5.5-.5h2c.28 0 .5.22.5.5V5h2c1.1 0 2 .9 2 2 0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-.5c0-.28.22-.5.5-.5h2c.28 0 .5.22.5.5V9h2c1.1 0 2 .9 2 2 0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-.5c0-.28.22-.5.5-.5h2c.28 0 .5.22.5.5V13h-2c-1.1 0-2 .9-2 2z"/>
+            </svg>
+      Commander maintenat: "0698 84 89 94"
+        </a>
+
+        <!-- Le Conteneur de votre Flipbook -->
+        <div class="iframe-wrapper">
+            <!-- Code du flipbook intégré via iframe -->
+            <iframe 
+                allowfullscreen="allowfullscreen" 
+                scrolling="no" 
+                class="fp-iframe" 
+                src="https://heyzine.com/flip-book/354929af50.html">
+            </iframe>
+        </div>
+        
+        <!-- SECTION RÉSEAUX SOCIAUX AJOUTÉE -->
+        <div class="social-section">
+            <p class="social-title">Suivez-nous !</p>
+            <div class="social-links">
+                
+                <!-- Facebook Icon (SVG) -->
+                <a href="https://www.facebook.com/p/Tropico-100078238571479/?locale=fr_FR" target="_blank" aria-label="Facebook Tropico" class="social-icon facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="">
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h3V2h-3c-3.15 0-4 1.77-4 4v3.5H7.5v4H10v7h4v-7z"/>
+                    </svg>
+                </a>
+
+                <!-- Instagram Icon (SVG) -->
+                <a href="https://www.instagram.com/tropico460/" target="_blank" aria-label="Instagram Tropico" class="social-icon instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7zm4.75-.88a1.12 1.12 0 1 1-2.24 0a1.12 1.12 0 0 1 2.24 0z"/>
+                    </svg>
+                </a>
+
+                <!-- TikTok Icon (SVG) -->
+                <a href="https://tiktok.com/@tropico_restaurant" target="_blank" aria-label="TikTok Tropico" class="social-icon tiktok">
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Informations de contact -->
+        <div class="info-contact">
+            <p>Beni saf  | Ouvert 7/7</p>
+            <p>&copy; 2026 Tropico. Tous droits réservés.</p>
+        </div>
+    </div>
+
+</body>
+</html>
